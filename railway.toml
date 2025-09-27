@@ -1,0 +1,16 @@
+# Railway-specific files
+
+# railway.toml (Railway configuration)
+[build]
+  builder = "NIXPACKS"
+
+[deploy]
+  healthcheckPath = "/health"
+  healthcheckTimeout = 300
+  restartPolicyType = "ON_FAILURE"
+  sleepApplication = false
+
+[environments.production]
+  [environments.production.variables]
+    ENVIRONMENT = "production"
+    DEBUG = "false"

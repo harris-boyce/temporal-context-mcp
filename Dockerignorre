@@ -1,0 +1,25 @@
+# .dockerignore (Optimize Docker builds)
+.git
+.gitignore
+README.md
+README-Development.md
+Dockerfile
+.dockerignore
+.devcontainer
+.vscode
+tests
+scripts
+.env
+.env.example
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.Python
+**/*.so
+.pytest_cache
+.coverage
+htmlcov
+.mypy_cache
+*.log
+node_modules

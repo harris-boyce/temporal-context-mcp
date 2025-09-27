@@ -1,0 +1,86 @@
+{
+  "name": "Temporal MCP Server (Railway)",
+  "dockerFile": "Dockerfile",
+  "context": "..",
+  
+  // Development server port
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "MCP Server",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // VS Code extensions for Python development
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylint",
+        "ms-python.black-formatter",
+        "ms-python.isort",
+        "ms-python.flake8",
+        "ms-toolsai.jupyter",
+        "ms-vscode.test-adapter-converter",
+        "littlefoxteam.vscode-python-test-adapter",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml",
+        "redhat.vscode-yaml",
+        "ms-vscode.vscode-json",
+        "github.copilot",
+        "ms-vscode.remote-containers"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.formatting.provider": "black",
+        "python.formatting.blackArgs": ["--line-length=100"],
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": false,
+        "python.linting.flake8Enabled": true,
+        "python.linting.flake8Args": ["--max-line-length=100"],
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"],
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": true
+        },
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/*.pyc": true
+        },
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  // Environment variables for development
+  "containerEnv": {
+    "PYTHONPATH": "/workspaces/temporal-mcp-server",
+    "ENVIRONMENT": "development",
+    "DEBUG": "true"
+  },
+
+  // Development lifecycle commands
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "echo 'Temporal MCP Server devcontainer ready! Run: python hosted_temporal_mcp.py'",
+
+  // Development user (non-root for security)
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+
+  // Mount configuration for persistent data
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer/data,target=/app/data,type=bind",
+    "source=${localWorkspaceFolder}/.devcontainer/cache,target=/home/vscode/.cache,type=bind"
+  ]
+
+  // // Features for additional tooling
+  // "features": {
+  //   "ghcr.io/devcontainers/features/git:1": {},
+  //   "ghcr.io/devcontainers/features/github-cli:1": {},
+  //   "ghcr.io/devcontainers/features/node:1": {
+  //     "version": "18"
+  //   }
+  // }
+}
